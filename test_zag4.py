@@ -5,8 +5,8 @@ import zag4
 
 class Zag4Tests(unittest.TestCase):
     def test_official_vector(self):
-        self.assertEqual(zag4.encode(-7.8532, -35.2602), "BNKY7-2KFN")
-        self.assertEqual(zag4.decode("BNKY7-2KFN"), (-7.8532, -35.2602))
+        self.assertEqual(zag4.encode(-15.7938, -47.8827), "AQR94-VNF7")
+        self.assertEqual(zag4.decode("AQR94-VNF7"), (-15.7938, -47.8827))
 
     def test_round_trip_at_boundaries(self):
         for coordinates in ((-90.0, -180.0), (90.0, 180.0), (0.0, 0.0)):
@@ -14,8 +14,8 @@ class Zag4Tests(unittest.TestCase):
 
     def test_format_link_normalizes_and_validates(self):
         self.assertEqual(
-            zag4.format_link(" bnky7 - 2kfn "),
-            "https://zag4.me/BNKY7-2KFN",
+            zag4.format_link(" aqr94 - vnf7 "),
+            "https://zag4.me/AQR94-VNF7",
         )
 
     def test_invalid_coordinates(self):
@@ -24,10 +24,11 @@ class Zag4Tests(unittest.TestCase):
                 zag4.encode(*coordinates)
 
     def test_invalid_codes(self):
-        for code in ("BNKY7", "BNKY7-2KF0", "BNKY7-2KFN-extra"):
+        for code in ("BNKY7", "BNKY7-2KF0", "AQR94-VNF7-extra"):
             with self.subTest(code=code), self.assertRaises(ValueError):
                 zag4.decode(code)
 
 
 if __name__ == "__main__":
     unittest.main()
+

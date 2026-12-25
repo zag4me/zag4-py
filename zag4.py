@@ -1,4 +1,4 @@
-"""Encode and decode ZAG4 geographic codes.
+﻿"""Encode and decode ZAG4 geographic codes.
 
 The public functions in this module intentionally mirror the official ZAG4
 algorithm: base 31, four decimal coordinate places, and a ``5-4`` code.
@@ -26,9 +26,9 @@ def normalize(code: str) -> str:
 def encode(lat: float, lon: float) -> str:
     """Encode latitude and longitude as a canonical ``XXXXX-XXXX`` code."""
     if not (isfinite(lat) and isfinite(lon)):
-        raise ValueError("Coordenadas devem ser números finitos.")
+        raise ValueError("Coordenadas devem ser nÃºmeros finitos.")
     if not (-90.0 <= lat <= 90.0 and -180.0 <= lon <= 180.0):
-        raise ValueError("Coordenadas fora dos limites válidos.")
+        raise ValueError("Coordenadas fora dos limites vÃ¡lidos.")
     lat_str = f"{round((lat + 90.0) * SCALE):07d}"
     lon_str = f"{round((lon + 180.0) * SCALE):07d}"
     value = int(lat_str + lon_str)
@@ -44,18 +44,18 @@ def decode(code: str) -> tuple[float, float]:
     """Decode a ZAG4 code into a ``(latitude, longitude)`` tuple."""
     clean = normalize(code)
     if len(clean) != PAYLOAD_LEN:
-        raise ValueError("Código ZAG4 deve ter 9 caracteres.")
+        raise ValueError("CÃ³digo ZAG4 deve ter 9 caracteres.")
     value = 0
     for ch in clean:
         idx = ALPHABET.find(ch)
         if idx == -1:
-            raise ValueError(f"Caractere inválido: {ch}")
+            raise ValueError(f"Caractere invÃ¡lido: {ch}")
         value = value * BASE + idx
     combined = f"{value:014d}"
     lat = int(combined[:7]) / SCALE - 90.0
     lon = int(combined[7:]) / SCALE - 180.0
     if not (-90.0 <= lat <= 90.0 and -180.0 <= lon <= 180.0):
-        raise ValueError("Código decodificado fora dos limites válidos.")
+        raise ValueError("CÃ³digo decodificado fora dos limites vÃ¡lidos.")
     return round(lat, 4), round(lon, 4)
 
 
@@ -67,7 +67,8 @@ def format_link(code: str) -> str:
 
 
 if __name__ == "__main__":
-    sample = encode(-7.8532, -35.2602)
-    assert sample == "BNKY7-2KFN", f"Esperado BNKY7-2KFN, obtido {sample}"
-    assert decode(sample) == (-7.8532, -35.2602)
+    sample = encode(-15.7938, -47.8827)
+    assert sample == "AQR94-VNF7", f"Esperado AQR94-VNF7, obtido {sample}"
+    assert decode(sample) == (-15.7938, -47.8827)
     print("OK:", sample, "->", decode(sample))
+
