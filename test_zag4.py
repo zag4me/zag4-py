@@ -24,7 +24,7 @@ class Zag4Tests(unittest.TestCase):
                 zag4.encode(*coordinates)
 
     def test_invalid_codes(self):
-        for code in ("BNKY7", "BNKY7-2KF0", "AQR94-VNF7-extra"):
+        for code in ("BNKY7", "AQR94-2KF0", "AQR94-VNF7-extra"):
             with self.subTest(code=code), self.assertRaises(ValueError):
                 zag4.decode(code)
 
