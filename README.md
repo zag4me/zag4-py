@@ -1,16 +1,16 @@
 ﻿# zag4-py
 
-Biblioteca Python oficial do **ZAG4** (*Zone Address Global*).
+Official Python library for **ZAG4** (*Zone Address Global*).
 
-Transforma coordenadas em códigos reversíveis de 9 caracteres no formato `5-4`, usando Base 31 e quatro casas decimais. Dígitos além da quarta casa são ignorados pela quantização; altitude não participa do código.
+Converts coordinates into reversible 9-character `5-4` codes using Base 31 and four decimal places. Digits beyond the fourth decimal place are ignored during quantization; altitude is not part of the code.
 
-## Instalação
+## Installation
 
 ```bash
 python -m pip install .
 ```
 
-## Uso
+## Usage
 
 ```python
 import zag4
@@ -21,12 +21,12 @@ assert zag4.decode(code) == (-15.7938, -47.8827)
 assert zag4.format_link(code) == "https://zag4.me/AQR94-VNF7"
 ```
 
-A referência oficial é o Marco Zero de Brasília: `@-15.7937902,-47.8827296,878m` é quantificada para `-15.7938, -47.8827`, produzindo `AQR94-VNF7`. A altitude e os dígitos adicionais são ignorados.
+The official reference is Brasília Zero Milestone: `@-15.7937902,-47.8827296,878m` is quantized to `-15.7938, -47.8827`, producing `AQR94-VNF7`. Altitude and additional digits are ignored.
 
-## Testes
+## Tests
 
 ```bash
 python -m unittest discover -v
 ```
 
-Licença MIT.
+MIT License.
