@@ -6,7 +6,7 @@ algorithm: base 31, four decimal coordinate places, and a ``5-4`` code.
 
 from __future__ import annotations
 
-from math import isfinite
+from math import floor, isfinite
 from typing import Final
 
 ALPHABET: Final = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"
@@ -29,8 +29,8 @@ def encode(lat: float, lon: float) -> str:
         raise ValueError("Coordenadas devem ser nÃºmeros finitos.")
     if not (-90.0 <= lat <= 90.0 and -180.0 <= lon <= 180.0):
         raise ValueError("Coordenadas fora dos limites vÃ¡lidos.")
-    lat_str = f"{round((lat + 90.0) * SCALE):07d}"
-    lon_str = f"{round((lon + 180.0) * SCALE):07d}"
+    lat_str = f"{floor((lat + 90.0) * SCALE + 0.5):07d}"
+    lon_str = f"{floor((lon + 180.0) * SCALE + 0.5):07d}"
     value = int(lat_str + lon_str)
     out = ""
     while value > 0:

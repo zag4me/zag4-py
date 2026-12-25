@@ -8,6 +8,10 @@ class Zag4Tests(unittest.TestCase):
         self.assertEqual(zag4.encode(-15.7938, -47.8827), "AQR94-VNF7")
         self.assertEqual(zag4.decode("AQR94-VNF7"), (-15.7938, -47.8827))
 
+    def test_ignores_digits_beyond_four_decimal_places(self):
+        self.assertEqual(zag4.encode(-15.7937902, -47.8827296), "AQR94-VNF7")
+        self.assertEqual(zag4.encode(-15.7938, -47.8827), "AQR94-VNF7")
+
     def test_round_trip_at_boundaries(self):
         for coordinates in ((-90.0, -180.0), (90.0, 180.0), (0.0, 0.0)):
             self.assertEqual(zag4.decode(zag4.encode(*coordinates)), coordinates)
